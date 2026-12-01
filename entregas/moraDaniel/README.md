@@ -1,5 +1,4 @@
-
-# Reto 006 - Máquinas expendedoras Daniel Mora
+# Reto 006 - Máquinas expendedoras (Daniel Mora)
 
 Modelo de las máquinas de la -2 con las estructuras vistas: listas, pilas, colas y un árbol para el menú. Primero se observa, luego la tabla de modelado y, al final, el código.
 
@@ -63,7 +62,9 @@ Cada estructura aparece en el código con el mismo nombre que en la tabla. Las e
 | `Formato`                      | Escribir euros y monedas                                    |
 | `Ejemplo`                      | Ejecuta el núcleo, los casos de la fase 4 y las extensiones |
 
-**Cómo se vende (en `Maquina.seleccionar`):**
+**Nombres** (convención de `prg1/documentos/nombresVariables.md` y `nombresMetodos.md`): variables con sustantivos del dominio en camelCase y sin abreviar (`saldoEnCentimos`, `planCambio`, `importeRestante`, `canalElegido`, `nodoActual`); métodos que empiezan por un verbo en infinitivo (`seleccionarProducto`, `planificarCambio`, `contarElementos`, `dispensarUnidad`); getters `getX` (`getPrecioEnCentimos`); booleanos con es/está/tiene/puede (`estaLleno`, `estaAgotado`, `tieneCodigo`, `puedeCubrir`, `haEntradoEnTubo`); constantes en mayúsculas (`VALORES_ADMITIDOS`, `TIEMPO_AGOTADO`, `SIN_CANAL`).
+
+**Cómo se vende (en `Maquina.seleccionarProducto`):**
 1. Se busca el canal en la lista. Si no existe o está agotado, se avisa y el saldo se conserva.
 2. Si el saldo no llega, se piden más monedas.
 3. Se calcula el **plan de cambio sin mover nada**: monedas de los tubos + las insertadas que **cabrían** en su tubo (las que irían al cajón no cuentan).
@@ -121,5 +122,5 @@ Por eso se añadió la fila **"monedas insertadas en la operación en curso" →
 
 **¿Cuál se mantuvo aunque costara?**
 
-- **La Lista para los canales en lugar de un árbol de búsqueda.** Buscar un código obliga a recorrer la lista desde el principio (coste lineal), y con `obtener(posicion)` cada paso vuelve a recorrer desde la cabeza. Se mantuvo porque una máquina tiene pocas decenas de canales y el modelo queda más pequeño y fácil de defender. El árbol se reservó para donde la forma de los datos es de verdad jerárquica: el menú.
+- **La Lista para los canales en lugar de un árbol de búsqueda.** Buscar un código obliga a recorrer la lista desde el principio (coste lineal), y con `obtenerEnPosicion(posicion)` cada paso vuelve a recorrer desde la cabeza. Se mantuvo porque una máquina tiene pocas decenas de canales y el modelo queda más pequeño y fácil de defender. El árbol se reservó para donde la forma de los datos es de verdad jerárquica: el menú.
 - **El cambio voraz**, sabiendo que falla en casos como el del 2Think. Se mantuvo porque falla de forma segura y la alternativa es mucho más compleja.
